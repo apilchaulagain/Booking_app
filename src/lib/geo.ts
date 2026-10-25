@@ -22,4 +22,17 @@ export function haversineKm(a: LatLng, b:LatLng){
 export function project(origin: LatLng, dxKm: number, dyKm:number ): LatLng{
     return {lat: origin.lat +dyKm/ 111.32, lng:origin.lng+dxKm /(111.32*Math.cos((origin.lat*Math.PI)/180))};
 }
-export function minutesFor(km:)
+export function minutesFor(km:number, mode:Mode) {
+    return Math.max(1, Math.ceil((km * DETOUR[mode])/ SPEED[mode]* 60) + (mode == 'drive' ? 2:0));
+}
+export function isOpen(p: Pick<PlaceSeed,'open' | 'close'>, d=new Date()){
+    const h= d.getHours() + d.getMinutes() /60;
+    return p.close > 24 ? h >=p.open || h<p.close -24 : h>=p.open && p.close;
+}
+
+const pad= (n: number) => String(n% 24).padStart(2,'0');
+export const hoursLabel = (p: Pick<PlaceSeed, 'open' | 'close'>) =>
+    //defninng template literal allows to for embaling variables inside string 
+    p.open===0 && p.close=== 24? 'open all day' : `${pad(p.open)}:00 to ${pad(p.close)}:00`;
+
+export const isBookable = (c: Category) => c=== 'hotel';
