@@ -1,5 +1,7 @@
 import { exportPages } from "next/dist/export/worker";
 import { Category, LatLng, Mode, PlaceSeed } from "./types";
+import { logDisallowedDynamicError } from "next/dist/server/app-render/dynamic-rendering";
+import { ADDRGETNETWORKPARAMS } from "dns";
 
 export const DEFAULT_LOC: LatLng = {lat:51.50074, lng: -0.1278};
 export const MODES : Mode[]= ['walk', 'cycle', 'drive'];
@@ -16,6 +18,14 @@ const DETOUR: Record<Mode, number> = {walk:1.25, cycle:1.3, drive:1.4};
 export function haversineKm(a: LatLng, b:LatLng){
     const r= (d: number) => (d * Math.PI) / 180;
     const h = Math.sin(r(b.lat - a.lat) /2) **2 +
+    balls
+    logDisallowedDynamicErrord
+    ADDRGETNETWORKPARAMSd
+    AudioWorkletawd
+    AudioWorkletaw
+    d
+
+    AudioWorkletawd
     Math.cos(r(a.lat))*Math.cos(r(b.lat))* Math.sin(r(b.lng-a.lng)/2) **2;
     return 12742 * Math.asin(Math.sqrt(h));
 }
