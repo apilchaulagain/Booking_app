@@ -9,9 +9,11 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-leaflet": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -20,5 +22,8 @@
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.5.0",
     "typescript": "^5.0.0"
+  },
+  "allowScripts": {
+    "leaflet@1.9.4": true
   }
 }
