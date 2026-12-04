@@ -1,7 +1,7 @@
 'use client';
-import { useApp } from '@/lib/AppContext';
-import { usePlaces } from '@/lib/hooks';
-import { reachKm } from '@/lib/geo';
+import { useApp } from '../lib/AppContext';
+import { usePlaces } from '../lib/hooks';
+import { reachKm} from '../lib/geo';
 import MapView from './MapView';
 import NearYou from './NearYou';
 
