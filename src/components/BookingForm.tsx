@@ -52,3 +52,5 @@ export default function BookingForm({ place }: { place: Place }) {
     </form>
   );
 }
+
+
