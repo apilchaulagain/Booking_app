@@ -12,4 +12,3 @@ export interface Place extends PlaceSeed {
   lat: number; lng: number; km: number; minutes: Record<Mode, number>;
 }
 export interface Post { id: string; placeId: string; caption: string; image: string; createdAt: string }
-awdaw

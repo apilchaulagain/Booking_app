@@ -4,7 +4,6 @@ import Footer from '@/components/Footer';
 import NavBar from '@/components/NavBar';
 import { AppProvider } from '@/lib/AppContext';
 import './globals.css';
-
 export const metadata: Metadata = { title: 'Ugo.com | Places to eat and visit, by travel time', description: 'Find restaurants, cafés, parks and sights within a short walk, cycle or drive of where you are.' };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
