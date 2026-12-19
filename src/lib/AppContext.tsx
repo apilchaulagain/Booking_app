@@ -1,13 +1,14 @@
 'use client';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { DEFAULT_LOC } from './geo';
-import { LatLng, Mode } from './types';
+import { LatLng, Mode, Place } from './types';
 
-interface User { name: string; email: string }
+interface User { id: number; name: string; email: string; role: string }
 interface Ctx {
   loc: LatLng; source: 'locating' | 'device' | 'default'; locate: () => void;
   mode: Mode; setMode: (m: Mode) => void;
-  user: User | null; login: (u: User) => void; logout: () => void;
+  nearby: Place[]; nearbyLoading: boolean;
+  user: User | null; setUser: (u: User | null) => void; logout: () => Promise<void>;
 }
 const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => useContext(AppCtx) as Ctx;
@@ -17,6 +18,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [source, setSource] = useState<Ctx['source']>('locating');
   const [mode, setModeState] = useState<Mode>('walk');
   const [user, setUser] = useState<User | null>(null);
+  const [nearby, setNearby] = useState<Place[]>([]);
+  const [nearbyLoading, setNearbyLoading] = useState(true);
 
   const locate = () => {
     if (!navigator.geolocation) return setSource('default');
@@ -28,13 +31,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const m = localStorage.getItem('ugo_mode') as Mode | null; if (m) setModeState(m);
-      const u = localStorage.getItem('ugo_user'); if (u) setUser(JSON.parse(u));
     } catch {}
+    fetch('/api/auth/me').then((r) => r.json()).then((d) => setUser(d.user || null)).catch(() => {});
     locate();
   }, []);
 
+  // One shared request for everything near the user. Home page sections filter it locally,
+  // so the places service is called once per location instead of once per component.
+  useEffect(() => {
+    if (source === 'locating') return;
+    const ac = new AbortController();
+    setNearbyLoading(true);
+    fetch(`/api/places?lat=${loc.lat}&lng=${loc.lng}`, { signal: ac.signal })
+      .then((r) => r.json()).then((d) => { setNearby(d.places || []); setNearbyLoading(false); })
+      .catch((e) => { if (e.name !== 'AbortError') setNearbyLoading(false); });
+    return () => ac.abort();
+  }, [loc.lat, loc.lng, source]);
+
   const setMode = (m: Mode) => { setModeState(m); try { localStorage.setItem('ugo_mode', m); } catch {} };
-  const login = (u: User) => { setUser(u); try { localStorage.setItem('ugo_user', JSON.stringify(u)); } catch {} };
-  const logout = () => { setUser(null); try { localStorage.removeItem('ugo_user'); } catch {} };
-  return <AppCtx.Provider value={{ loc, source, locate, mode, setMode, user, login, logout }}>{children}</AppCtx.Provider>;
+  const logout = async () => { await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {}); setUser(null); };
+  return <AppCtx.Provider value={{ loc, source, locate, mode, setMode, nearby, nearbyLoading, user, setUser, logout }}>{children}</AppCtx.Provider>;
 }

@@ -2,15 +2,15 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useApp } from '@/lib/AppContext';
-import { CATEGORIES, MODE_LABEL } from '@/lib/geo';
-import { usePlaces, useSaved } from '@/lib/hooks';
+import { CATEGORIES, MODE_LABEL, filterPlaces } from '@/lib/geo';
+import { useSaved } from '@/lib/hooks';
 import PlaceCard from './PlaceCard';
 
 export default function CategoryBrowse() {
-  const { loc, mode } = useApp();
+  const { mode, nearby, nearbyLoading: loading } = useApp();
   const { saved, toggle } = useSaved();
   const [cat, setCat] = useState('');
-  const { places, loading } = usePlaces({ lat: loc.lat, lng: loc.lng, mode, max: 30, cat, limit: 6 });
+  const places = filterPlaces(nearby, { mode, max: 30, cat, limit: 6 });
   const label = CATEGORIES.find((c) => c.id === cat)?.label.toLowerCase() || 'places';
   return (
     <>

@@ -1,5 +1,4 @@
-import { Mode } from "../lib/types";
-
+import { Mode } from '@/lib/types';
 const p = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
 export function ModeIcon({ mode }: { mode: Mode }) {
   if (mode === 'walk') return <svg {...p}><circle cx="13" cy="4" r="1.6" /><path d="M7 21l3-7 3 2v5M10 14l1-5 4 2 2 3M11 9L8 11" /></svg>;

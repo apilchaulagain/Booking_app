@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useApp } from '../lib/AppContext';
+import { useApp } from '@/lib/AppContext';
 import { UserIcon } from './Icons';
 
 export default function NavBar() {
@@ -11,7 +11,7 @@ export default function NavBar() {
       <nav className="nav-links" aria-label="Main">
         <Link href="/explore">Explore</Link>
         <Link href="/saved">Saved</Link>
-        <Link href="/owner">For owners</Link>
+        {user && <Link href="/bookings">My bookings</Link>}
       </nav>
       <div className="nav-right">
         {user ? (

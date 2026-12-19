@@ -1,4 +1,4 @@
-import { Category, LatLng, Mode, PlaceSeed } from './types';
+import { Category, LatLng, Mode, Place, PlaceSeed } from './types';
 
 export const DEFAULT_LOC: LatLng = { lat: 51.5074, lng: -0.1278 };
 export const MODES: Mode[] = ['walk', 'cycle', 'drive'];
@@ -37,3 +37,23 @@ export const hoursLabel = (p: Pick<PlaceSeed, 'open' | 'close'>) =>
 
 // Only hotels use online booking. Every other place shows contact details.
 export const isBookable = (c: Category) => c === 'hotel';
+
+export function openStatus(p: Place, d = new Date()): boolean | null {
+  if (p.openNow !== undefined) return p.openNow;
+  if (p.open !== undefined && p.close !== undefined) return isOpen({ open: p.open, close: p.close }, d);
+  return null;
+}
+export function hoursText(p: Place, d = new Date()): string | null {
+  if (p.hours?.length) return p.hours[(d.getDay() + 6) % 7] ?? null; // Google lists Monday first
+  if (p.open !== undefined && p.close !== undefined) return hoursLabel({ open: p.open, close: p.close });
+  return null;
+}
+export function filterPlaces(list: Place[], o: { mode?: Mode; max?: number; cat?: string; offers?: boolean; limit?: number }) {
+  let r = list;
+  if (o.cat) r = r.filter((p) => p.category === o.cat);
+  if (o.offers) r = r.filter((p) => p.offer);
+  const m = o.mode;
+  if (m) r = r.filter((p) => p.minutes[m] <= (o.max ?? 999));
+  r = [...r].sort((a, b) => (m ? a.minutes[m] - b.minutes[m] : a.km - b.km));
+  return o.limit ? r.slice(0, o.limit) : r;
+}

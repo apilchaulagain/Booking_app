@@ -1,15 +1,13 @@
 'use client';
 import { useState } from 'react';
-import { useApp } from '../lib/AppContext';
-import { usePlaces } from '../lib/hooks';
-import { MODES, MODE_LABEL } from '../lib/geo';
+import { useApp } from '@/lib/AppContext';
+import { MODES, MODE_LABEL } from '@/lib/geo';
 import { ChevronIcon, ModeIcon } from './Icons';
 
 export default function NearYou() {
-  const { loc, mode, setMode, source, locate } = useApp();
+  const { mode, setMode, source, locate, nearby } = useApp();
   const [open, setOpen] = useState(true);
-  const { places } = usePlaces({ lat: loc.lat, lng: loc.lng });
-  const count = (m: (typeof MODES)[number]) => places.filter((p) => p.minutes[m] <= 15).length;
+  const count = (m: (typeof MODES)[number]) => nearby.filter((p) => p.minutes[m] <= 15).length;
   return (
     <div className={`nearyou${open ? ' open' : ''}`}>
       <button className="ny-pill" aria-expanded={open} onClick={() => setOpen(!open)}>

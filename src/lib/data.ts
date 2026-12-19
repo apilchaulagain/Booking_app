@@ -1,8 +1,11 @@
-import {PlaceSeed} from './types'
-type Raw=Omit<PlaceSeed,'phone' | 'email'| 'website'>;
-//fake data
-const RAW : Raw[] =[
-{ id: 'corner-table', name: 'The Corner Table', category: 'eat', blurb: 'Seasonal plates and a short wine list.', dx: 0.3, dy: 0.2, open: 12, close: 23, offer: 'Two courses for a set price' },
+import { PlaceSeed } from './types';
+
+type Raw = Omit<PlaceSeed, 'phone' | 'email' | 'website'>;
+
+// Demo venues. Positions are offsets from the user's location so the demo works anywhere.
+// Replace with a database (Postgres + PostGIS) or a places API for real data.
+const RAW: Raw[] = [
+  { id: 'corner-table', name: 'The Corner Table', category: 'eat', blurb: 'Seasonal plates and a short wine list.', dx: 0.3, dy: 0.2, open: 12, close: 23, offer: 'Two courses for a set price' },
   { id: 'marlow-bakehouse', name: 'Marlow Bakehouse', category: 'cafe', blurb: 'Sourdough, pastries and filter coffee.', dx: -0.2, dy: 0.4, open: 7, close: 17, offer: 'Free pastry with any coffee' },
   { id: 'riverside-gardens', name: 'Riverside Gardens', category: 'park', blurb: 'Lawns, a pond and a quiet bandstand.', dx: 0.8, dy: -0.5, open: 6, close: 21 },
   { id: 'city-museum', name: 'City Museum', category: 'museum', blurb: 'Local history across three floors.', dx: -0.9, dy: 0.7, open: 10, close: 17, offer: 'Two-for-one entry on weekdays' },
@@ -19,6 +22,7 @@ const RAW : Raw[] =[
   { id: 'riverside-inn', name: 'Riverside Inn', category: 'hotel', blurb: 'Family-run inn with a garden terrace.', dx: 1.5, dy: -0.4, open: 0, close: 24, offer: '10% off bookings of 3+ nights', priceFrom: 4800 },
 ];
 
+// Contact details below are placeholders. Owners should supply real ones.
 export const SEEDS: PlaceSeed[] = RAW.map((s, i) => ({
   ...s,
   phone: `+977 1 555 01${String(i).padStart(2, '0')}`,
